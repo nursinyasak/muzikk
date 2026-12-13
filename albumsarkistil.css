@@ -1,0 +1,78 @@
+        /* TEMA */
+        :root {
+            --vintage-krem: #cec0a4;
+            --is-karasi: #1c1a17;
+            --caz-yesili: #025b02;
+            --mat-kirmizi: #740101;
+            --hardal-sarisi: #e5a93b;
+            --koyu-siyah: #151311;
+        }
+
+        body { background-color: var(--is-karasi); color: var(--vintage-krem); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+
+        .sayfa-icerik { padding: 40px 50px; max-width: 1200px; margin: 0 auto; }
+
+        /* --- ALBÜM ÜST KISIM (Kapak ve Bilgiler) --- */
+        .album-baslik-alani {
+            display: flex; gap: 40px; align-items: flex-end; 
+            background: linear-gradient(to bottom, rgba(206,192,164,0.08), transparent); 
+            padding: 40px; border-radius: 20px; margin-bottom: 40px;
+            border: 1px solid rgba(229, 169, 59, 0.1);
+        }
+        .album-kapak-buyuk { width: 250px; height: 250px; border-radius: 10px; object-fit: cover; box-shadow: 0 15px 30px rgba(0,0,0,0.8); border: 2px solid var(--hardal-sarisi); }
+        .album-bilgi-metni { display: flex; flex-direction: column; gap: 10px; width: 100%;}
+        .tur-etiket { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; font-weight: bold; color: var(--vintage-krem); opacity: 0.8; }
+        .album-isim { font-size: 60px; font-weight: 900; color: var(--hardal-sarisi); margin: 0; line-height: 1.1; }
+        
+        .album-ek-bilgi { font-size: 16px; font-weight: bold; display: flex; align-items: center; gap: 10px; margin-top: 10px;}
+        .album-sanatci-link { color: var(--caz-yesili); text-decoration: none; font-size: 18px; transition: 0.2s;}
+        .album-sanatci-link:hover { color: var(--hardal-sarisi); text-decoration: underline;}
+        .album-yil { color: var(--vintage-krem); opacity: 0.7;}
+
+        /* --- ŞARKILAR LİSTESİ (GRID TABLO) --- */
+        .sarkilar-baslik { font-size: 24px; color: var(--vintage-krem); margin-bottom: 10px; border-bottom: 1px solid rgba(206,192,164,0.2); padding-bottom: 10px;}
+        
+        /* Grid Başlıkları */
+        .sarki-tablo-baslik {
+            display: grid;
+            grid-template-columns: 30px 40px 1fr 80px 220px; /* # | Oynat | Adı | Süre | Form Alanı */
+            padding: 10px 20px; color: var(--vintage-krem); opacity: 0.6; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(206,192,164,0.3); margin-bottom: 10px;
+        }
+
+        /* Satır Tasarımı */
+        .sarki-satiri { 
+            display: grid; 
+            grid-template-columns: 30px 40px 1fr 80px 220px; 
+            align-items: center; padding: 12px 20px; border-radius: 8px; transition: 0.2s; border-bottom: 1px solid rgba(206,192,164,0.05);
+        }
+        .sarki-satiri:hover { background-color: rgba(206,192,164,0.1); }
+        
+        .sarki-no { color: var(--hardal-sarisi); font-weight: bold;}
+        
+        /* Oynat Tuşu */
+        .btn-oynat {
+            background: transparent; border: none; color: var(--caz-yesili); font-size: 20px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; padding: 0; width: 30px; height: 30px;
+        }
+        .btn-oynat:hover { color: var(--hardal-sarisi); transform: scale(1.2); }
+
+        .sarki-adi { font-size: 16px; color: var(--vintage-krem); font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 15px;}
+        .sarki-sure { color: var(--vintage-krem); opacity: 0.7; font-size: 14px; }
+        
+        /* Form, Select ve Ekle Butonu */
+        .ekleme-formu { display: flex; gap: 8px; align-items: center; margin: 0; justify-content: flex-end;}
+        
+        .playlist-secim {
+            background-color: var(--koyu-siyah); color: var(--vintage-krem);
+            border: 1px solid var(--caz-yesili); padding: 6px 10px; border-radius: 6px;
+            font-size: 13px; outline: none; cursor: pointer; max-width: 130px;
+        }
+        .playlist-secim:focus { border-color: var(--hardal-sarisi); }
+        
+        .btn-ekle {
+            background-color: transparent; color: var(--hardal-sarisi); border: 1px solid var(--hardal-sarisi);
+            padding: 5px 12px; border-radius: 15px; font-size: 13px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .btn-ekle:hover { background-color: var(--hardal-sarisi); color: var(--is-karasi); }
+
+        .bos-durum { text-align: center; color: var(--vintage-krem); opacity: 0.6; font-style: italic; margin-top: 30px;}
+        .hata-mesaji { color: var(--mat-kirmizi); font-size: 12px; font-weight: bold; }

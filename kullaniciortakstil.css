@@ -1,0 +1,61 @@
+
+.navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #151311; /* İs karasından bir tık daha koyu, derinlik katar */
+            padding: 15px 40px;
+            border-bottom: 2px solid var(--hardal-sarisi); /* Altına şık bir altın çizgi */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            position: sticky; /* Sayfayı kaydırsan da üstte yapışık kalır */
+            top: 0;
+            z-index: 100;
+        }
+        
+.logo-isim { 
+    color: var(--vintage-krem); 
+    font-size: 26px; 
+    font-weight: bold; 
+    text-decoration: none; 
+    font-family: 'Times New Roman', serif; 
+}
+
+.logo-isim span { color: var(--mat-kirmizi); }
+
+.kullanici-profil {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--vintage-krem);
+            transition: all 0.3s ease;
+        }
+
+.kullanici-profil:hover {
+            color: var(--hardal-sarisi);
+        }
+
+.kullanici-adi {
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+.profil-foto {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--caz-yesili);
+            transition: all 0.3s ease;
+        }
+
+.kullanici-profil:hover .profil-foto {
+            border-color: var(--hardal-sarisi);
+            transform: scale(1.1); /* Üzerine gelince resim hafif büyür */
+        }
+
+
+ .sag-menu { display: flex; align-items: center; gap: 20px; }
+        .btn-geri { color: var(--vintage-krem); border: 1px solid rgba(206,192,164,0.4); padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .btn-geri:hover { background-color: rgba(206,192,164,0.1); border-color: var(--vintage-krem); }

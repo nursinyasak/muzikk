@@ -1,0 +1,84 @@
+        /* --- YENİ KLASİK VE AÇIK RENK PALETİ --- */
+        :root {
+            --classic-bg: #F0EDE5; 
+            --classic-card-bg: #FFFFFF; 
+            --classic-accent: #E5A93B; 
+            --classic-text: #2A2A2A; 
+            --classic-text-light: #666666; 
+            --classic-border: #D1D1D1; 
+            --classic-kirmizi: #C62828; 
+            --classic-header-bg: #FCF9F3; 
+        }
+
+                /* --- ÜST MENÜ (NAVBAR) --- */
+        .admin-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--classic-header-bg);
+            padding: 15px 40px;
+            border-bottom: 2px solid var(--classic-accent);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-sol {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-isim {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--classic-text);
+            text-transform: uppercase;
+            font-family: 'Georgia, serif'; 
+            text-decoration: none;
+        }
+
+.logo-isim span {
+            color: var(--classic-accent);
+        }
+
+.hosgeldin-metni {
+            font-size: 15px;
+            color: var(--classic-text-light);
+            border-left: 2px solid var(--classic-border);
+            padding-left: 20px;
+        }
+
+.hosgeldin-metni strong {
+            color: var(--classic-accent);
+        }
+
+.cikis-btn {
+            background-color: transparent;
+            color: var(--classic-kirmizi);
+            border: 2px solid var(--classic-kirmizi);
+            padding: 8px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+.cikis-btn:hover {
+            background-color: var(--classic-kirmizi);
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(198, 40, 40, 0.4);
+        }
+
+ .btn-geri {
+            color: var(--classic-text); border: 2px solid var(--classic-border);
+            padding: 8px 20px; border-radius: 5px; text-decoration: none;
+            font-size: 14px; font-weight: bold; transition: 0.3s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+.btn-geri:hover { background-color: var(--classic-border); }

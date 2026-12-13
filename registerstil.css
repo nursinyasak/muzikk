@@ -1,0 +1,186 @@
+/* --- GENEL AYARLAR --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- İKİYE BÖLÜNMÜŞ EKRAN DÜZENİ --- */
+        .kapsayici {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* SOL TARAF: Dönen Plak (Kayıt ekranında buraya aldık) */
+        .sol-taraf {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1c1a17; /* İs karası */
+            box-shadow: inset -20px 0 50px rgba(0,0,0,0.8); /* Sağ tarafa doğru gölge */
+        }
+
+        /* SAĞ TARAF: Form ve Notalar */
+        .sag-taraf {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #cec0a4; /* Vintage krem */
+            background-image: url('assets/reesim.jpg'); /* Nota resmi */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Notaların üzerine hafif karartma örtüsü */
+        .sag-taraf::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(206, 192, 164, 0.4);
+            z-index: 1;
+        }
+
+        /* --- DÖNEN PLAK (SADECE CSS) --- */
+        .plak {
+            width: 450px;
+            height: 450px;
+            background: repeating-radial-gradient(/*radial ile renkler merkezden dışa doğru halka halinde ilerler*/
+                circle, /* tam yuvarlak halini alır*/
+                #111 0%, 
+                #111 2%, 
+                #222 2.5%, 
+                #0a0a0a 3%
+            );
+            border-radius: 50%;/* tam daire şeklinde olur*/
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.9), inset 0 0 20px rgba(255,255,255,0.1);
+            animation: plakDonuyor 3.5s linear infinite;/*plakDonuyor adında bir animasyon tanımladık, 3.5 saniyede bir tam tur atacak şekilde sürekli dönecek (infinite) ve hareketi kesintisiz (linear) olacak şekilde ayarladık.*/
+        }
+
+        .plak-etiket {
+            width: 160px;
+            height: 160px;
+            background-color: #740101; /* Mat kırmızı */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 2px solid #e5a93b; /* Hardal sarısı çizgi */
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .plak-yazi {
+            color: #e5a93b;
+            font-family: 'Times New Roman', serif;
+            font-size: 26px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+
+        .plak-delik {
+            width: 15px;
+            height: 15px;
+            background-color: #1c1a17;
+            border-radius: 50%;
+            position: absolute;
+        }
+        /*transfor ile cismin hareketi velirlenir, plak 0dereceden 360dereceye 3.5 saniyede çıkar ve dönme efekti oluştur*/
+        @keyframes plakDonuyor {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- KAYIT KUTUSU TASARIMI --- */
+        .kayit-kutusu {
+            background-color: #1c1a17; /* İs karası kutu */
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            border: 2px solid #e5a93b; /* Hardal sarısı çerçeve */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            z-index: 2;
+        }
+
+        .kayit-kutusu h2 {
+            color: #e5a93b;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .form-grup {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-grup input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #025b02; /* Caz yeşili */
+            background-color: #cec0a4; /* Vintage krem girdi alanı */
+            color: #1c1a17;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .form-grup input:focus {
+            border: 2px solid #002184; /* Saks mavisi odaklanma */
+        }
+
+        .btn-kayit {
+            background-color: #025b02;
+            color: #cec0a4;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-kayit:hover {
+            background-color: #e5a93b;
+            color: #1c1a17;
+            transform: translateY(-2px);
+        }
+
+        .alt-linkler {
+            margin-top: 25px;
+            color: #cec0a4;
+            font-size: 14px;
+        }
+
+        .alt-linkler a {
+            color: #e5a93b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .alt-linkler a:hover {
+            color: #025b02;
+            text-decoration: underline;
+        }
+
+        /* Mobil uyumluluk: Mobilde sol taraftaki plak gizlenir */
+        @media (max-width: 800px) {
+            .sol-taraf { display: none; }
+        }

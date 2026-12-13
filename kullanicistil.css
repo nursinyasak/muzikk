@@ -1,0 +1,207 @@
+/* --- GENEL AYARLAR --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Ekranda kaydırma çubuğu çıkmasını engeller */
+        }
+
+        /* --- İKİYE BÖLÜNMÜŞ EKRAN DÜZENİ --- */
+        .kapsayici {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* SOL TARAF: Form ve Notalar */
+        .sol-taraf {
+            flex: 1; /* Ekranın yarısını kaplar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #cec0a4; /* Notalar yüklenmezse diye vintage krem */
+            background-image: url('assets/notalar.jpg'); /* Senin nota resmin */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Notaların üzerine hafif bir karartma ekleyelim ki form öne çıksın */
+        .sol-taraf::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(206, 192, 164, 0.4); /* Krem rengi hafif şeffaf örtü */
+            z-index: 1;
+        }
+
+        /* SAĞ TARAF: Dönen Plak */
+        .sag-taraf {
+            flex: 1; /* Ekranın diğer yarısı */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1c1a17; /* İs karası karanlık arka plan */
+            box-shadow: inset 20px 0 50px rgba(0,0,0,0.8); /* İki sayfa arasına gölge */
+        }
+
+        /* --- DÖNEN PLAK (SADECE CSS İLE YAPILDI) --- */
+        .plak {
+            width: 450px;
+            height: 450px;
+            /* Plağın parlak siyah/gri yivli dokusu */
+            background: repeating-radial-gradient(
+                circle, 
+                #111 0%, 
+                #111 2%, 
+                #222 2.5%, 
+                #0a0a0a 3%
+            );
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.9), inset 0 0 20px rgba(255,255,255,0.1);
+            animation: plakDonuyor 3.5s linear infinite; /* Dönme animasyonu */
+        }
+
+        /* Plağın Ortasındaki Kırmızı Etiket */
+        .plak-etiket {
+            width: 160px;
+            height: 160px;
+            background-color: #740101; /* Mat kırmızı */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 2px solid #e5a93b; /* Etrafına altın sarısı çizgi */
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        /* Etiket Yazısı */
+        .plak-yazi {
+            color: #e5a93b; /* Hardal sarısı */
+            font-family: 'Times New Roman', serif;
+            font-size: 26px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+
+        /* Plağın Tam Ortasındaki Delik */
+        .plak-delik {
+            width: 15px;
+            height: 15px;
+            background-color: #1c1a17; /* Arka planla aynı renk (delik efekti) */
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        /* Dönme Animasyonu Tanımı */
+        @keyframes plakDonuyor {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- GİRİŞ KUTUSU (ÖNCEKİYLE AYNI, SADECE Z-INDEX EKLENDİ) --- */
+        .giris-kutusu {
+            background-color: #1c1a17;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            border: 2px solid #e5a93b;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            z-index: 2; /* Notalı arkaplan örtüsünün üstünde dursun */
+        }
+
+        .giris-kutusu h2 {
+            color: #e5a93b;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .form-grup {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-grup input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #025b02;
+            background-color: #cec0a4;
+            color: #1c1a17;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .form-grup input:focus {
+            border: 2px solid #002184;
+        }
+
+        .btn-giris {
+            background-color: #025b02;
+            color: #cec0a4;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-giris:hover {
+            background-color: #e5a93b;
+            color: #1c1a17;
+            transform: translateY(-2px);
+        }
+
+        .alt-linkler {
+            margin-top: 25px;
+            color: #cec0a4;
+            font-size: 14px;
+        }
+
+        .alt-linkler a {
+            color: #e5a93b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .alt-linkler a:hover {
+            color: #025b02;
+            text-decoration: underline;
+        }
+
+        .cizgi {
+            border: 0;
+            height: 1px;
+            background-color: rgba(206, 192, 164, 0.2);
+            margin: 20px 0;
+        }
+
+        .admin-link {
+            font-size: large;
+            color: #025b02 !important;
+        }
+        .admin-link:hover {
+            color: #e5a93b !important;
+            text-decoration: underline;
+        }
+
+        /* Telefondan girilirse plağı gizleyip formu tam ekran yapalım */
+        @media (max-width: 800px) {
+            .sag-taraf { display: none; }
+        }

@@ -1,0 +1,116 @@
+      /* --- KLASİK VE AÇIK RENK PALETİ --- */
+        :root {
+            --classic-bg: #F0EDE5; 
+            --classic-card-bg: #FFFFFF; 
+            --classic-accent: #E5A93B; 
+            --classic-text: #2A2A2A; 
+            --classic-text-light: #666666; 
+            --classic-border: #D1D1D1; 
+            --classic-kirmizi: #C62828; 
+            --classic-header-bg: #FCF9F3; 
+        }
+
+        body {
+            background-color: var(--classic-bg);
+            color: var(--classic-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-sol { display: flex; align-items: center; gap: 20px; }
+        .nav-sag { display: flex; align-items: center; gap: 15px; }
+
+        /* --- İÇERİK ALANI --- */
+        .sayfa-icerik { padding: 40px 50px; max-width: 1200px; margin: 0 auto; }
+
+        .ust-baslik-alani {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 40px; border-bottom: 1px solid var(--classic-border); padding-bottom: 15px;
+        }
+
+        .sayfa-baslik { font-size: 28px; color: var(--classic-text); font-weight: bold; margin: 0; font-family: 'Georgia, serif'; }
+
+        .btn-ekle {
+            background-color: var(--classic-accent); color: #fff; padding: 10px 20px; text-decoration: none; font-weight: bold;
+            border-radius: 5px; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; border: 2px solid var(--classic-accent);
+        }
+        .btn-ekle:hover { background-color: transparent; color: var(--classic-text); }
+
+        /* --- ALBÜM KARTLARI (GRID SİSTEMİ) --- */
+        .album-galerisi {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .album-kart {
+            background-color: var(--classic-card-bg);
+            border-radius: 10px;
+            overflow: hidden; 
+            text-align: center;
+            color: var(--classic-text);
+            border: 1px solid var(--classic-border);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative; /* YENİ: Sil butonu için gerekli */
+        }
+
+        .album-kart:hover {
+            transform: translateY(-8px);
+            border-color: var(--classic-accent);
+            box-shadow: 0 10px 25px rgba(229, 169, 59, 0.2);
+        }
+
+        /* YENİ: Albüm Sil Butonu Tasarımı */
+        .btn-album-sil {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(198, 40, 40, 0.9); /* Yarı saydam kırmızı */
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0; /* Normalde gizli */
+            transition: 0.3s;
+            backdrop-filter: blur(4px);
+        }
+
+        .album-kart:hover .btn-album-sil {
+            opacity: 1; /* Üzerine gelince görünür */
+        }
+
+        .btn-album-sil:hover {
+            background-color: var(--classic-kirmizi);
+            transform: scale(1.1);
+        }
+
+        /* Albüm Link ve İçerikleri */
+        .album-link {
+            text-decoration: none;
+            color: inherit;
+            display: block; /* Kartın tamamını kapsasın diye */
+        }
+
+        .album-kapak {
+            width: 100%; height: 220px; object-fit: cover;
+            border-bottom: 3px solid var(--classic-accent);
+            transition: transform 0.4s ease;
+        }
+
+        .album-kart:hover .album-kapak { transform: scale(1.03); }
+
+        .album-icerik {
+            padding: 15px; background-color: var(--classic-card-bg);
+            position: relative; z-index: 2;
+        }
+
+        .album-isim { font-weight: bold; font-size: 18px; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--classic-text); }
+        .cikis-yili { font-size: 14px; color: var(--classic-text-light); font-weight: bold; }
+        .bos-mesaj { text-align: center; font-size: 18px; color: var(--classic-text-light); font-style: italic; margin-top: 50px; }

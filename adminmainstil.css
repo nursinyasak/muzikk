@@ -1,0 +1,100 @@
+
+        body {
+            background-color: var(--classic-bg);
+            color: var(--classic-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        /* --- İÇERİK ALANI --- */
+        .sayfa-icerik {
+            padding: 50px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sayfa-baslik {
+            font-size: 40px;
+            color: var(--classic-text);
+            font-weight: 300;
+            margin-bottom: 40px;
+            margin-top: 0;
+            text-align: center;
+        }
+
+        /* --- YÖNETİM KARTLARI --- */
+        .kart-izgarasi {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .yonetim-karti {
+            background-color: var(--classic-card-bg);
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid var(--classic-border);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Resimlerin köşelerden taşmasını engeller */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .yonetim-karti:hover {
+            transform: translateY(-8px);
+            border-color: var(--classic-accent);
+            box-shadow: 0 10px 25px rgba(229, 169, 59, 0.3);
+        }
+
+        /*  Kartın Üst Kısmındaki Resim Alanı */
+        .kart-resim {
+            width: 100%;
+            height: 300px; /* Fotoğrafın yüksekliği */
+            background-size: cover;
+            background-position: center;
+            border-bottom: 3px solid var(--classic-accent); /* Fotoğrafla metni ayıran şık sarı çizgi */
+            transition: transform 0.4s ease;
+        }
+
+        .yonetim-karti:hover .kart-resim {
+            transform: scale(1.05); /* Üzerine gelince resim hafifçe büyür */
+        }
+
+        
+        .album-resmi {
+            background-image: url('assets/plakk2.jpg'); /* Albüm resmi yolunu buraya yaz */
+        }
+
+        .sanatci-resmi {
+            background-image: url('assets/mj.jpg'); /* Sanatçı resmi yolunu buraya yaz */
+        }
+
+        .kullanici-resmi {
+            background-image: url('assets/user.jpg'); /* Kullanıcı resmi yolunu buraya yaz */
+        }
+
+        /* Kartın Alt Kısmındaki Metin Alanı */
+        .kart-icerik {
+            padding: 30px 25px;
+            text-align: center;
+            background-color: var(--classic-card-bg);
+            position: relative; /* İçerik resmin üstünde kalabilsin diye */
+            z-index: 2; 
+        }
+
+        .kart-baslik {
+            font-size: 22px;
+            color: var(--classic-text);
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+
+        .kart-aciklama {
+            font-size: 14px;
+            color: var(--classic-text-light);
+            margin: 0;
+            line-height: 1.6;
+        }

@@ -1,0 +1,123 @@
+        /* --- CAZ KULÜBÜ KULLANICI PANELİ TEMASI --- */
+        :root {
+            --vintage-krem: #cec0a4;
+            --is-karasi: #1c1a17;
+            --caz-yesili: #025b02;
+            --mat-kirmizi: #740101;
+            --hardal-sarisi: #e5a93b;
+            --koyu-siyah: #151311;
+        }
+
+        body { 
+            background-color: var(--is-karasi); 
+            color: var(--vintage-krem); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        /* --- FORM KUTUSU TASARIMI --- */
+        .sayfa-icerik {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-karti { 
+            background: var(--koyu-siyah); 
+            padding: 40px; 
+            border-radius: 12px; 
+            width: 100%;
+            max-width: 450px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6); 
+            border: 1px solid rgba(229, 169, 59, 0.15);
+        }
+
+        .form-karti h2 { 
+            margin-top: 0; 
+            margin-bottom: 30px; 
+            color: var(--hardal-sarisi); 
+            font-family: 'Times New Roman', serif; 
+            font-size: 28px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .input-grubu { margin-bottom: 25px; }
+        .input-grubu label { display: block; margin-bottom: 10px; color: var(--vintage-krem); font-weight: 600; font-size: 15px; }
+        
+        .input-grubu input[type="text"] { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid rgba(206,192,164,0.3); 
+            background: #23211e; 
+            color: white; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-grubu input[type="text"]:focus { 
+            border-color: var(--hardal-sarisi); 
+            box-shadow: 0 0 8px rgba(229, 169, 59, 0.3);
+        }
+
+        .input-grubu input[type="file"] { 
+            width: 100%; 
+            padding: 10px; 
+            color: var(--vintage-krem); 
+            background: #23211e; 
+            border: 1px solid rgba(206,192,164,0.3); 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            cursor: pointer;
+        }
+
+        /* Özel Radio Buton Alanı */
+        .radio-alani { 
+            display: flex; 
+            gap: 25px; 
+            align-items: center; 
+            margin-top: 10px; 
+            background: #23211e;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(206,192,164,0.2);
+        }
+        .radio-label { 
+            display: inline-flex; 
+            align-items: center; 
+            cursor: pointer; 
+            color: white; 
+            font-size: 14px;
+            font-weight: normal !important;
+            margin-bottom: 0 !important;
+        }
+        .radio-label input[type="radio"] { 
+            width: auto; 
+            margin-right: 8px; 
+            accent-color: var(--hardal-sarisi); /* Tarayıcı uyumlu sarı radio yuvarlağı */
+        }
+
+        /* Kaydet Butonu */
+        .btn-olustur { 
+            background: var(--hardal-sarisi); 
+            color: var(--is-karasi); 
+            font-weight: bold; 
+            border: none; 
+            padding: 14px; 
+            width: 100%; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s ease; 
+            margin-top: 10px;
+        }
+        .btn-olustur:hover { 
+            background: #f7ba4a; 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 169, 59, 0.4); 
+        }

@@ -1,0 +1,7 @@
+uploads/*
+!uploads/profil/
+!uploads/sarkilar/
+uploads/profil/*
+uploads/sarkilar/*
+!uploads/profil/.gitkeep
+!uploads/sarkilar/.gitkeep

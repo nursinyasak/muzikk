@@ -1,0 +1,66 @@
+       /* --- KLASİK VE AÇIK RENK PALETİ --- */
+        :root {
+            --classic-bg: #F0EDE5; 
+            --classic-card-bg: #FFFFFF; 
+            --classic-accent: #E5A93B; 
+            --classic-text: #2A2A2A; 
+            --classic-text-light: #666666; 
+            --classic-border: #D1D1D1; 
+            --classic-kirmizi: #C62828; 
+            --classic-header-bg: #FCF9F3; 
+        }
+
+        body {
+            background-color: var(--classic-bg); color: var(--classic-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0;
+        }
+
+        /* --- ÜST MENÜ (NAVBAR) --- */
+    
+        .nav-sol { display: flex; align-items: center; gap: 20px; }
+        .nav-sag { display: flex; align-items: center; gap: 15px; }
+        /* --- FORM ALANI TASARIMI --- */
+        .sayfa-icerik { padding: 50px 20px; max-width: 600px; margin: 0 auto; }
+        
+        .form-karti {
+            background-color: var(--classic-card-bg); padding: 40px; border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--classic-border);
+            border-top: 4px solid var(--classic-accent);
+        }
+
+        .sayfa-baslik { font-size: 28px; color: var(--classic-text); margin-top: 0; margin-bottom: 30px; text-align: center; font-family: 'Georgia, serif'; }
+        .form-grup { margin-bottom: 25px; }
+        .form-grup label { display: block; font-weight: bold; margin-bottom: 8px; color: var(--classic-text); font-size: 15px; }
+        
+        .form-grup input[type="text"], 
+        .form-grup input[type="number"] {
+            width: 100%; padding: 12px; border: 1px solid var(--classic-border); border-radius: 6px;
+            box-sizing: border-box; font-family: inherit; font-size: 15px; transition: border-color 0.3s;
+        }
+        .form-grup input[type="text"]:focus, 
+        .form-grup input[type="number"]:focus {
+            border-color: var(--classic-accent); outline: none; box-shadow: 0 0 5px rgba(229, 169, 59, 0.3);
+        }
+
+        .form-grup input[type="file"] {
+            width: 100%;
+            padding: 10px 0;
+            font-size: 15px;
+            color: var(--classic-text);
+            cursor: pointer;
+        }
+
+        /* Kaydet Butonu */
+        .btn-kaydet {
+            background-color: var(--classic-accent); color: #fff; border: none; width: 100%;
+            padding: 15px; font-size: 16px; font-weight: bold; border-radius: 6px;
+            cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;
+        }
+        .btn-kaydet:hover { background-color: #d19a35; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(229, 169, 59, 0.4); }
+
+        /* Select2 Klasik Tema Uyarlaması */
+        .select2-container--default .select2-selection--single {
+            height: 44px; border: 1px solid var(--classic-border); border-radius: 6px; display: flex; align-items: center;
+        }
+        .select2-container--default.select2-container--open .select2-selection--single { border-color: var(--classic-accent); }
+        .select2-container--default .select2-selection--single .select2-selection__arrow { height: 42px; }
